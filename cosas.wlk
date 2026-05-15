@@ -10,15 +10,20 @@ object bumblebee {
     method peligrosidad() = if (estaTransformadoEnRobot) 30 else 15
     method transformarseEnAuto()  { estaTransformadoEnRobot = false }
     method transformarseEnRobot() { estaTransformadoEnRobot = true  }
+    
+    
 }
 object paqueteLadrillos {
     var cantLadrillos = 6
-    const peso = cantLadrillos * 2
-    method peligrosidad() = 2 
+    method peso() { cantLadrillos * 2}
+    method peligrosidad() = 2
+    method agregarLadrillo(cant) = cantLadrillos + cant
+    method cantLadrillos() = cantLadrillos 
 }
 object arenaGranel {
     var peso = 0
     method peligrosidad() = 1 
+    method peso() = peso 
   
 }
 object bateriaAntiaerea {
@@ -30,5 +35,16 @@ object contenedorPortuario {
     const cosas = []
     method agregarCosa(unaCosa) { cosas.add(unaCosa) }
 	method removerCosa(unaCosa) { cosas.remove(unaCosa) }
+    method peso() = 100 + cosas.sum({c => c.peso()}) 
+    method peligrosidad() = if (cosas.isEmpty()) 0 else cosas.max({c => c.peligrosidad()})
+}
+object residuosRadioactivos {
+    var peso = 100
+    method peligrosidad() = 200  
+    method peso() = peso 
+}
+object embalajeSeguridad {
+    var contenido = paqueteLadrillos
+    method peso() = contenido.peso()
     
 }
