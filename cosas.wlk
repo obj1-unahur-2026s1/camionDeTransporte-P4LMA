@@ -15,7 +15,7 @@ object bumblebee {
 }
 object paqueteLadrillos {
     var cantLadrillos = 6
-    method peso() { cantLadrillos * 2}
+    method peso() = cantLadrillos * 2
     method peligrosidad() = 2
     method agregarLadrillo(cant) = cantLadrillos + cant
     method cantLadrillos() = cantLadrillos 
@@ -46,5 +46,7 @@ object residuosRadioactivos {
 object embalajeSeguridad {
     var contenido = paqueteLadrillos
     method peso() = contenido.peso()
+    method contenido() = contenido
+    method peligrosidad() = contenido.peligrosidad() / 2 
     
 }
